@@ -8,7 +8,32 @@ def register_vcs_handler(*args):  # --STRIP DURING BUILD
     return nil  # --STRIP DURING BUILD
   # --STRIP DURING BUILD
   # --STRIP DURING BUILD
-def run_command(): pass  # --STRIP DURING BUILD
+def run_command():
+    """TODO: Implement this function"""
+    import subprocess
+    
+    def _run_command(args, cwd=None, verbose=False, hide_stderr=False):
+        try:
+            # Set up stderr handling
+            stderr = subprocess.DEVNULL if hide_stderr else None
+            
+            # Run the command
+            popen = subprocess.Popen(args, stdout=subprocess.PIPE, 
+                                   stderr=stderr, cwd=cwd,
+                                   universal_newlines=True)
+            (stdout, stderr) = popen.communicate()
+            
+            return stdout, popen.returncode
+        except EnvironmentError:
+            if verbose:
+                print("unable to run %s" % args[0])
+            return None, 1
+        except Exception:
+            if verbose:
+                print("unable to run %s" % args[0])
+            return None, 1
+    
+    return _run_command
   # --STRIP DURING BUILD
   # --STRIP DURING BUILD
 class NotThisMethod(Exception):  # --STRIP DURING BUILD
